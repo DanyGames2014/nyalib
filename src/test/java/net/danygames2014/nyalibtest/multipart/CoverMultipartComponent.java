@@ -32,7 +32,6 @@ public class CoverMultipartComponent extends MultipartComponent implements Ticka
     public Block block;
     public Direction direction;
     public Box bounds = Box.create(0f, 0f, 0f, 1f / 16f, 1f, 1f);
-    public static BlockRenderManager blockRenderManager = new BlockRenderManager();
 
     public CoverMultipartComponent(Block block, Direction direction) {
         this.block = block;
@@ -96,6 +95,7 @@ public class CoverMultipartComponent extends MultipartComponent implements Ticka
         boxes.add(BoxUtil.rotate(bounds, direction).offset(x, y, z));
     }
 
+    @Environment(EnvType.CLIENT)
     @Override
     public boolean render(Tessellator tessellator, BlockRenderManager blockRenderManager, int renderLayer) {
         if (renderLayer != 0) {
@@ -159,6 +159,7 @@ public class CoverMultipartComponent extends MultipartComponent implements Ticka
         return state;
     }
 
+    @Environment(EnvType.CLIENT)
     @Override
     public void renderDynamic(double offsetX, double offsetY, double offsetZ, float tickDelta) {
         if(Minecraft.INSTANCE.player.isSneaking()) {
@@ -166,7 +167,7 @@ public class CoverMultipartComponent extends MultipartComponent implements Ticka
             GL11.glTranslated(offsetX + 0.5F, offsetY + 0.5F, offsetZ + 0.5F);
             StationRenderAPI.getBakedModelManager().getAtlas(Atlases.GAME_ATLAS_TEXTURE).bindTexture();
 
-            blockRenderManager.render(Block.DIAMOND_BLOCK, 0, 1.0F);
+//            blockRenderManager.render(Block.DIAMOND_BLOCK, 0, 1.0F);
 
             GL11.glPopMatrix();
         }

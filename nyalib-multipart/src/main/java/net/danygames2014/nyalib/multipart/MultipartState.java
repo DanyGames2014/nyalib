@@ -22,6 +22,8 @@ import net.modificationstation.stationapi.api.util.SideUtil;
 import net.modificationstation.stationapi.api.util.math.Direction;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.Random;
+
 public class MultipartState {
     public int x;
     public int y;
@@ -398,6 +400,13 @@ public class MultipartState {
             }
         }
         this.removed = true;
+    }
+
+    @Environment(EnvType.CLIENT)
+    public void randomDisplayTick(Random random) {
+        for(MultipartComponent component : components){
+            component.randomDisplayTick(random);
+        }
     }
 
     @Override

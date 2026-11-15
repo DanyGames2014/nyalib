@@ -3,8 +3,9 @@ package net.danygames2014.nyalib.mixin.multipart;
 import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
 import it.unimi.dsi.fastutil.objects.ObjectCollection;
 import net.danygames2014.nyalib.mixininterface.ChunkWithMultipart;
-import net.danygames2014.nyalib.multipart.MultipartState;
-import net.danygames2014.nyalib.multipart.MultipartTickScheduler;
+import net.danygames2014.nyalib.multipart.*;
+import net.fabricmc.api.EnvType;
+import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.world.LightType;
 import net.minecraft.world.World;
 import net.minecraft.world.chunk.Chunk;
@@ -64,7 +65,17 @@ public abstract class FlattenedChunkMixin implements ChunkWithMultipart, Station
     @Override
     public boolean setMultipartState(int chunkX, int y, int chunkZ, MultipartState state) {
         int hashCode = (chunkX & 15) << 16 | (y << 8) | (chunkZ & 15);
-        
+
+        if(multipartStates.containsKey(hashCode)) {
+            MultipartState prev = multipartStates.get(hashCode);
+            for(MultipartComponent component : prev.components) {
+                if(FabricLoader.getInstance().getEnvironmentType() == EnvType.CLIENT && component instanceof DynamicRenderComponent renderer) {
+                    MultipartDynamicRenderDispatcher.INSTANCE.removeDynamicRenderer(renderer);
+                }
+            }
+            prev.removed = true;
+        }
+
         if (state == null) {
             multipartStates.remove(hashCode);
             updateLightLevel((this.x * 16) + chunkX, y, (this.z * 16) + chunkZ);

@@ -35,7 +35,8 @@
     "multipart.MultipartMinecraftMixin",
     "multipart.MultiplayerInteractionManagerMixin",
     "multipart.SingleplayerInteractionManagerMixin",
-    "multipart.WorldRendererMixin"
+    "multipart.WorldRendererMixin",
+    "multipart.MultipartDisplayTickMixin"
   ],
   "injectors": {
     "defaultRequire": 1

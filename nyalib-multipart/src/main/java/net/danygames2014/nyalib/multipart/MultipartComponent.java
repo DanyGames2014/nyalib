@@ -22,6 +22,8 @@ import net.minecraft.world.World;
 import net.modificationstation.stationapi.api.util.math.Direction;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.Random;
+
 public abstract class MultipartComponent {
     /**
      * The x-coordinate of the {@link MultipartState} this component is in
@@ -204,7 +206,7 @@ public abstract class MultipartComponent {
     @Nullable
     public MultipartHitResult raycast(Vec3d startPos, Vec3d endPos) {
         ObjectArrayList<Box> boxes = new ObjectArrayList<>();
-        getCollisionBoxes(boxes);
+        boxes.addAll(getBoundingBoxes());
         if(boxes.isEmpty()){
             return null;
         }
@@ -292,6 +294,11 @@ public abstract class MultipartComponent {
     }
 
     public void onChunkUnloaded() {
+
+    }
+
+    @Environment(EnvType.CLIENT)
+    public void randomDisplayTick(Random random) {
 
     }
 

@@ -21,7 +21,7 @@ public class RedstoneLevelWorldImplMixin {
         if(cir.getReturnValueI() == 0) {
             MultipartState state = world.getMultipartState(x, y, z);
             if(state != null) {
-                cir.setReturnValue(state.getStrongPowerLevel(Direction.byId(side)));
+                cir.setReturnValue(state.getStrongPowerLevel(Direction.byId(side).getOpposite()));
             }
         }
     }
@@ -31,7 +31,7 @@ public class RedstoneLevelWorldImplMixin {
         if(cir.getReturnValueI() == 0) {
             MultipartState state = world.getMultipartState(x, y, z);
             if(state != null) {
-                cir.setReturnValue(state.getPowerLevel(Direction.byId(side)));
+                cir.setReturnValue(state.getPowerLevel(Direction.byId(side).getOpposite()));
             }
         }
     }
