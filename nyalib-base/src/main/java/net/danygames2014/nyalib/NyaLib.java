@@ -24,4 +24,7 @@ public class NyaLib {
     // TODO: CapabilityProvider writeNbt/readNbt with storing to a .dat file in the data folder
     // TODO: Modder will then implement and call writeNbt/readNbt on their capabilities if they cache them
     // TODO: Could have an SavingCapability interface to have those implemented and somehow handle the saving for them
+    
+    // TODO: Move block templates json out of the base module
+    // TODO: Full rewrite od block templates to use a Chisel-like AutoGen, maybe call it ModelGen?
 }
