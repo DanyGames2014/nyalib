@@ -25,6 +25,7 @@ public class InGameHudMixin extends DrawContext {
         heartHeights[index] = height;
     }
 
+    // TODO: If there is less hearts then vanilla, do not render hearts which can never be even partially filled
     @Inject(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/player/ClientPlayerEntity;isInFluid(Lnet/minecraft/block/material/Material;)Z", shift = At.Shift.BEFORE))
     public void renderHearts(float tickDelta, boolean screenOpen, int mouseX, int mouseY, CallbackInfo ci, @Local(name = "var6") int scaledWidth) {
         int heartsIndex = (int)Math.floor((double) minecraft.player.health / 20);
@@ -42,7 +43,7 @@ public class InGameHudMixin extends DrawContext {
         for(int i = 0; i < 10; ++i) {
             int x = scaledWidth / 2 - 91 + i * 8;
 
-            GL11.glBindTexture(GL11.GL_TEXTURE_2D, minecraft.textureManager.getTextureId("/assets/nyalib-entity/stationapi/textures/gui/heart.png"));
+            GL11.glBindTexture(GL11.GL_TEXTURE_2D, minecraft.textureManager.getTextureId("/assets/nyalib-entity/stationapi/textures/gui/extra-hearts.png"));
 
             if(heartsIndex > 1) {
                 int prevU = prevIndex * 18;
