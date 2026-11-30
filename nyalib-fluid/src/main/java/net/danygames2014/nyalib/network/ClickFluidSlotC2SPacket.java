@@ -5,6 +5,8 @@ import net.danygames2014.nyalib.fluid.FluidStack;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.entity.player.ServerPlayerEntity;
+import net.minecraft.nbt.NbtCompound;
+import net.minecraft.nbt.NbtIo;
 import net.minecraft.network.NetworkHandler;
 import net.minecraft.network.packet.Packet;
 import net.minecraft.network.packet.play.ScreenHandlerAcknowledgementPacket;
@@ -57,7 +59,8 @@ public class ClickFluidSlotC2SPacket extends Packet implements ManagedPacket<Cli
             String fluidIdentifier = stream.readUTF();
             if (!fluidIdentifier.isEmpty()) {
                 int amount = stream.readInt();
-                this.stack = new FluidStack(FluidRegistry.get(Identifier.of(fluidIdentifier)), amount);
+                NbtCompound data = NbtIo.read(stream);
+                this.stack = new FluidStack(FluidRegistry.get(Identifier.of(fluidIdentifier)), amount, data);
             } else {
                 this.stack = null;
             }
@@ -81,6 +84,7 @@ public class ClickFluidSlotC2SPacket extends Packet implements ManagedPacket<Cli
             } else {
                 stream.writeUTF(this.stack.fluid.getIdentifier().toString());
                 stream.writeInt(this.stack.amount);
+                NbtIo.write(this.stack.data, stream);
             }
 
             this.size = stream.size() - initialStreamSize;

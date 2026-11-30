@@ -5,6 +5,7 @@ import net.danygames2014.nyalib.fluid.FluidStack;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.nbt.NbtIo;
 import net.minecraft.network.NetworkHandler;
 import net.minecraft.network.packet.Packet;
 import net.modificationstation.stationapi.api.entity.player.PlayerHelper;
@@ -49,7 +50,7 @@ public class FluidInventoryS2CPacket extends Packet implements ManagedPacket<Flu
 
             for (int i = 0; i < contents.length; i++) {
                 if (stream.readBoolean()) {
-                    this.contents[i] = new FluidStack(FluidRegistry.get(Identifier.of(stream.readUTF())), stream.readInt());
+                    this.contents[i] = new FluidStack(FluidRegistry.get(Identifier.of(stream.readUTF())), stream.readInt(), NbtIo.read(stream));
                 }
             }
 
@@ -74,6 +75,7 @@ public class FluidInventoryS2CPacket extends Packet implements ManagedPacket<Flu
                     stream.writeBoolean(true);
                     stream.writeUTF(contents[i].fluid.getIdentifier().toString());
                     stream.writeInt(contents[i].amount);
+                    NbtIo.write(contents[i].data, stream);
                 }
             }
 

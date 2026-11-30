@@ -51,7 +51,7 @@ public class FluidPipetteItem extends TemplateItem implements FluidHandlerItem, 
         int remaining = stack.amount;
 
         if (currentStack == null) {
-            currentStack = new FluidStack(stack.fluid, 0);
+            currentStack = new FluidStack(stack.fluid, 0, stack.data);
         }
 
         int addedAmount = Math.min(remaining, getFluidCapacity(thiz, slot) - currentStack.amount);
@@ -62,7 +62,7 @@ public class FluidPipetteItem extends TemplateItem implements FluidHandlerItem, 
 
         if (remaining > 0) {
             stack.amount -= remaining;
-            return new FluidStack(stack.fluid, remaining);
+            return new FluidStack(stack.fluid, remaining, stack.data);
         }
 
         return null;
@@ -118,7 +118,8 @@ public class FluidPipetteItem extends TemplateItem implements FluidHandlerItem, 
         return new String[] {
                 originalTooltip,
                 "Fluid: " + fluidStack.fluid.getTranslatedName(),
-                "Amount: " + fluidStack.amount
+                "Amount: " + fluidStack.amount,
+                "Data: " + fluidStack.data
         };
     }
 }
