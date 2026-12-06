@@ -99,6 +99,10 @@ public class PaneBlockTemplate extends TemplateBlock {
             return;
         }
 
+        // Center Post
+        this.setBoundingBox(0.4375F, 0.0F, 0.4375F, 0.5625F, 1.0F, 0.5625F);
+        super.addIntersectingBoundingBox(world, x, y, z, box, boxes);
+        
         if (state.get(SOUTH)) {
             this.setBoundingBox(0.4375F, 0.0F, 0.4375F, 0.5625F, 1.0F, 1.0F);
             super.addIntersectingBoundingBox(world, x, y, z, box, boxes);
