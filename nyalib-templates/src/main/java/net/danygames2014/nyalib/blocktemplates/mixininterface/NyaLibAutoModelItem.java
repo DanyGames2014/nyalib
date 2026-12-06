@@ -1,4 +1,4 @@
-package net.danygames2014.nyalib.mixininterface;
+package net.danygames2014.nyalib.blocktemplates.mixininterface;
 
 import net.minecraft.item.Item;
 import net.modificationstation.stationapi.api.util.Util;

@@ -1,6 +1,8 @@
-package net.danygames2014.nyalib.block;
+package net.danygames2014.nyalib.blocktemplates.block;
 
-import net.danygames2014.nyalib.registry.TemplateModelRegistry;
+import net.danygames2014.nyalib.NyaLib;
+import net.danygames2014.nyalib.blocktemplates.autogen.ModelTemplateContext;
+import net.danygames2014.nyalib.blocktemplates.autogen.ModelTemplateManager;
 import net.minecraft.block.Block;
 import net.minecraft.block.FenceBlock;
 import net.minecraft.block.material.Material;
@@ -24,7 +26,7 @@ public class PaneBlockTemplate extends TemplateBlock {
     public PaneBlockTemplate(Identifier identifier, Block baseBlock, Material material, Identifier texture, Identifier edgeTexture) {
         super(identifier, material);
         if(texture != null) {
-            TemplateModelRegistry.registerPane(identifier, texture, edgeTexture);
+            ModelTemplateManager.request(identifier, this, NyaLib.NAMESPACE.id("pane"), new ModelTemplateContext().token("{texture}", texture).token("{edge}", edgeTexture));
         }
     }
     

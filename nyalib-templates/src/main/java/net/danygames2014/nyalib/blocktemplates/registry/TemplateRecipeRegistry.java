@@ -1,4 +1,4 @@
-package net.danygames2014.nyalib.registry;
+package net.danygames2014.nyalib.blocktemplates.registry;
 
 import net.minecraft.item.ItemStack;
 

@@ -1,6 +1,8 @@
-package net.danygames2014.nyalib.block;
+package net.danygames2014.nyalib.blocktemplates.block;
 
-import net.danygames2014.nyalib.registry.TemplateModelRegistry;
+import net.danygames2014.nyalib.NyaLib;
+import net.danygames2014.nyalib.blocktemplates.autogen.ModelTemplateContext;
+import net.danygames2014.nyalib.blocktemplates.autogen.ModelTemplateManager;
 import net.minecraft.block.Block;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.math.Box;
@@ -31,7 +33,7 @@ public class SlabBlockTemplate extends TemplateBlock {
         this.setBoundingBox(0.0F, 0.0F, 0.0F, 1.0F, 0.5F, 1.0F);
         this.setOpacity(0);
         if (texture != null) {
-            TemplateModelRegistry.registerSlab(identifier, texture);
+            ModelTemplateManager.request(identifier, this, NyaLib.NAMESPACE.id("slab"), new ModelTemplateContext().token("{texture}", texture));
         }
     }
 

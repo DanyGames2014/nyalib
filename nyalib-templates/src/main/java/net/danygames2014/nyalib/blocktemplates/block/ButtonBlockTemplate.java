@@ -1,6 +1,8 @@
-package net.danygames2014.nyalib.block;
+package net.danygames2014.nyalib.blocktemplates.block;
 
-import net.danygames2014.nyalib.registry.TemplateModelRegistry;
+import net.danygames2014.nyalib.NyaLib;
+import net.danygames2014.nyalib.blocktemplates.autogen.ModelTemplateContext;
+import net.danygames2014.nyalib.blocktemplates.autogen.ModelTemplateManager;
 import net.danygames2014.nyalib.sound.SoundHelper;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
@@ -23,7 +25,7 @@ import net.modificationstation.stationapi.api.world.BlockStateView;
 
 import java.util.Random;
 
-@SuppressWarnings("DuplicatedCode")
+@SuppressWarnings({"DuplicatedCode", "RedundantLabeledSwitchRuleCodeBlock", "unused"})
 public class ButtonBlockTemplate extends TemplateBlock {
     public static final EnumProperty<ButtonType> BUTTON_TYPE = EnumProperty.of("type", ButtonType.class);
     public Block baseBlock;
@@ -33,7 +35,7 @@ public class ButtonBlockTemplate extends TemplateBlock {
         this.baseBlock = baseBlock;
         this.setTickRandomly(true);
         if (texture != null) {
-            TemplateModelRegistry.registerButton(identifier, texture);
+            ModelTemplateManager.request(identifier, this, NyaLib.NAMESPACE.id("button"), new ModelTemplateContext().token("{texture}", texture));
         }
     }
 

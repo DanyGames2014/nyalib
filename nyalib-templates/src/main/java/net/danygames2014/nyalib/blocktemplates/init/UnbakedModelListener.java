@@ -1,8 +1,8 @@
-package net.danygames2014.nyalib.init.blocktemplates;
+package net.danygames2014.nyalib.blocktemplates.init;
 
 import com.mojang.datafixers.util.Either;
 import net.danygames2014.nyalib.NyaLib;
-import net.danygames2014.nyalib.registry.JsonOverrideRegistry;
+import net.danygames2014.nyalib.blocktemplates.registry.JsonOverrideRegistry;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.mine_diver.unsafeevents.listener.EventListener;

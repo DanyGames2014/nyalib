@@ -1,5 +1,5 @@
 {
-  "parent": "nyalib-base:block/fence_post",
+  "parent": "nyalib-templates:block/fence_post",
   "textures": {
     "side": "minecraft:block/sponge",
     "end": "minecraft:block/sponge"

@@ -1,6 +1,5 @@
-package net.danygames2014.nyalib.block;
+package net.danygames2014.nyalib.blocktemplates.block;
 
-import net.danygames2014.nyalib.registry.TemplateModelRegistry;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.modificationstation.stationapi.api.block.BlockState;
@@ -22,7 +21,7 @@ public class RotateableBlockTemplate extends TemplateBlock {
         super(identifier, material);
         setDefaultState(getDefaultState().with(AXIS, Direction.Axis.Y));
         if (endTexture != null && sideTexture != null) {
-            TemplateModelRegistry.registerRotateableBlock(identifier, endTexture, sideTexture);
+            //TODO: TemplateModelRegistry.registerRotateableBlock(identifier, endTexture, sideTexture);
         }
     }
 

@@ -1,4 +1,5 @@
-{   "parent": "nyalib-base:block/thin_block",
+{   
+    "parent": "nyalib-templates:block/thin_block",
     "textures": {
         "particle": "#texture"
     },

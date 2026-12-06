@@ -1,4 +1,4 @@
-package net.danygames2014.nyalib.block;
+package net.danygames2014.nyalib.blocktemplates.block;
 
 import net.modificationstation.stationapi.api.util.StringIdentifiable;
 

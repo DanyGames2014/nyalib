@@ -1,6 +1,8 @@
-package net.danygames2014.nyalib.block;
+package net.danygames2014.nyalib.blocktemplates.block;
 
-import net.danygames2014.nyalib.registry.TemplateModelRegistry;
+import net.danygames2014.nyalib.NyaLib;
+import net.danygames2014.nyalib.blocktemplates.autogen.ModelTemplateContext;
+import net.danygames2014.nyalib.blocktemplates.autogen.ModelTemplateManager;
 import net.minecraft.block.Block;
 import net.minecraft.block.FenceBlock;
 import net.minecraft.block.RedstoneTorchBlock;
@@ -28,7 +30,7 @@ public class WallBlockTemplate extends TemplateBlock {
     public WallBlockTemplate(Identifier identifier, Block baseBlock, Material material, Identifier texture) {
         super(identifier, material);
         if (texture != null) {
-            TemplateModelRegistry.registerWall(identifier, texture);
+            ModelTemplateManager.request(identifier, this, NyaLib.NAMESPACE.id("wall"), new ModelTemplateContext().token("{texture}", texture));
         }
     }
 

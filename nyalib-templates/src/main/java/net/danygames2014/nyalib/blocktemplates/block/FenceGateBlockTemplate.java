@@ -1,6 +1,8 @@
-package net.danygames2014.nyalib.block;
+package net.danygames2014.nyalib.blocktemplates.block;
 
-import net.danygames2014.nyalib.registry.TemplateModelRegistry;
+import net.danygames2014.nyalib.NyaLib;
+import net.danygames2014.nyalib.blocktemplates.autogen.ModelTemplateContext;
+import net.danygames2014.nyalib.blocktemplates.autogen.ModelTemplateManager;
 import net.danygames2014.nyalib.sound.SoundHelper;
 import net.minecraft.block.Block;
 import net.minecraft.entity.player.PlayerEntity;
@@ -28,7 +30,7 @@ public class FenceGateBlockTemplate extends TemplateBlock {
         super(identifier, baseBlock.material);
         this.setOpacity(0);
         if (texture != null) {
-            TemplateModelRegistry.registerFenceGate(identifier, texture);
+            ModelTemplateManager.request(identifier, this, NyaLib.NAMESPACE.id("fence_gate"), new ModelTemplateContext().token("{texture}", texture));
         }
     }
 

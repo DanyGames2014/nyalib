@@ -1,6 +1,8 @@
-package net.danygames2014.nyalib.block;
+package net.danygames2014.nyalib.blocktemplates.block;
 
-import net.danygames2014.nyalib.registry.TemplateModelRegistry;
+import net.danygames2014.nyalib.NyaLib;
+import net.danygames2014.nyalib.blocktemplates.autogen.ModelTemplateContext;
+import net.danygames2014.nyalib.blocktemplates.autogen.ModelTemplateManager;
 import net.minecraft.block.Block;
 import net.minecraft.block.FenceBlock;
 import net.minecraft.util.hit.HitResult;
@@ -29,7 +31,7 @@ public class FenceBlockTemplate extends TemplateBlock {
         super(identifier, baseBlock.material);
         this.setOpacity(0);
         if (texture != null) {
-            TemplateModelRegistry.registerFence(identifier, texture);
+            ModelTemplateManager.request(identifier, this, NyaLib.NAMESPACE.id("fence"), new ModelTemplateContext().token("{texture}", texture));
         }
     }
 

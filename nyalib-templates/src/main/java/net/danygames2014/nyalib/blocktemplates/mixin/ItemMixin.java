@@ -1,7 +1,7 @@
-package net.danygames2014.nyalib.mixin.templates;
+package net.danygames2014.nyalib.blocktemplates.mixin;
 
-import net.danygames2014.nyalib.mixininterface.NyaLibAutoModelItem;
-import net.danygames2014.nyalib.registry.TemplateModelRegistry;
+import net.danygames2014.nyalib.blocktemplates.autogen.ModelTemplateManager;
+import net.danygames2014.nyalib.blocktemplates.mixininterface.NyaLibAutoModelItem;
 import net.minecraft.item.Item;
 import net.modificationstation.stationapi.api.item.StationFlatteningItem;
 import net.modificationstation.stationapi.api.registry.RegistryEntry;
@@ -15,7 +15,7 @@ public class ItemMixin implements NyaLibAutoModelItem, StationFlatteningItem {
     public Item registerAutomaticModel() {
         RegistryEntry.Reference<Item> registryEntry = this.getRegistryEntry();
         Identifier identifier = registryEntry.registryKey().getValue();
-        TemplateModelRegistry.registerGeneratedItem(identifier, Identifier.of(identifier.getNamespace(), "item/" + identifier.getPath()));
+        ModelTemplateManager.registerGeneratedItem(identifier, Identifier.of(identifier.getNamespace(), "item/" + identifier.getPath()));
         return Item.class.cast(this);
     }
 }

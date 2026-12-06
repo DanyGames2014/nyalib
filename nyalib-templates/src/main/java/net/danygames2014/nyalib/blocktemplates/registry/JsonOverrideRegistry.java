@@ -1,4 +1,4 @@
-package net.danygames2014.nyalib.registry;
+package net.danygames2014.nyalib.blocktemplates.registry;
 
 import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;

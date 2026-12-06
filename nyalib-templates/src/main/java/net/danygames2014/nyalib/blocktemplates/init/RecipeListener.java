@@ -1,6 +1,6 @@
-package net.danygames2014.nyalib.init.blocktemplates;
+package net.danygames2014.nyalib.blocktemplates.init;
 
-import net.danygames2014.nyalib.registry.TemplateRecipeRegistry;
+import net.danygames2014.nyalib.blocktemplates.registry.TemplateRecipeRegistry;
 import net.mine_diver.unsafeevents.listener.EventListener;
 import net.modificationstation.stationapi.api.event.recipe.RecipeRegisterEvent;
 import net.modificationstation.stationapi.api.recipe.CraftingRegistry;

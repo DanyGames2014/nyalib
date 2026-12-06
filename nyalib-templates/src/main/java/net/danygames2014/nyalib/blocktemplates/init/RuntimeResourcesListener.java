@@ -1,7 +1,7 @@
-package net.danygames2014.nyalib.init.blocktemplates;
+package net.danygames2014.nyalib.blocktemplates.init;
 
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
-import net.danygames2014.nyalib.registry.JsonOverrideRegistry;
+import net.danygames2014.nyalib.blocktemplates.registry.JsonOverrideRegistry;
 import net.mine_diver.unsafeevents.listener.EventListener;
 import net.modificationstation.stationapi.api.client.render.model.ModelLoader;
 import net.modificationstation.stationapi.api.event.resource.RuntimeResourcesEvent;
