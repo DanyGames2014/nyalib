@@ -53,7 +53,10 @@ public class FenceGateBlockTemplate extends TemplateBlock {
             world.setBlockState(x, y, z, state.with(OPEN, false));
             SoundHelper.playSound(world, x, y, z, getCloseSound(world, x, y, z), 1.0F, (world.random.nextFloat() * 0.1F) + 0.9F);
         } else {
-            world.setBlockState(x, y, z, state.with(OPEN, true));
+            Direction facing = state.get(FACING);
+            Direction playerFacing = Direction.getLookDirectionForAxis(player, facing.getAxis());
+            
+            world.setBlockState(x, y, z, state.with(OPEN, true).with(FACING, playerFacing));
             SoundHelper.playSound(world, x, y, z, getOpenSound(world, x, y, z), 1.0F, (world.random.nextFloat() * 0.1F) + 0.9F);
         }
         
