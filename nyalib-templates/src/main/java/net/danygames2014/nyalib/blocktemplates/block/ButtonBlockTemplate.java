@@ -108,19 +108,14 @@ public class ButtonBlockTemplate extends TemplateBlock {
     }
 
     public boolean canPlaceOn(World world, int x, int y, int z, Direction face) {
-        System.out.println("world = " + world + ", x = " + x + ", y = " + y + ", z = " + z + ", side = " + face.getId());
-        
         BlockState state = world.getBlockState(x,y,z);
-        System.err.println(state);
         Block block = state.getBlock();
         
         if (state.isAir() || block == null) {
             return false;
         }
-        
-        boolean returned = block.isSolidFace(world, x, y, z, face.getId());
-        System.err.println(returned);
-        return returned;
+
+        return block.isSolidFace(world, x, y, z, face.getId());
     }
 
     // Ticking & Updates
