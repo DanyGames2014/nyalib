@@ -107,7 +107,7 @@ public class FenceGateBlockTemplate extends TemplateBlock {
         BlockState state = world.getBlockState(x, y, z);
 
         if (!(state.getBlock() instanceof FenceGateBlockTemplate)) {
-            return null;
+            return Box.create(x, y, z, x + 1.0F, y + 1.0F, z + 1.0F);
         }
 
         Direction facing = state.get(FACING);
