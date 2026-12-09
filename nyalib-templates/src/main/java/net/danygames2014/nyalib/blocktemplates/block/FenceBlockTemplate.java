@@ -48,7 +48,7 @@ public class FenceBlockTemplate extends TemplateBlock {
         BlockState state = world.getBlockState(x, y, z);
 
         if (!(state.getBlock() instanceof FenceBlockTemplate)) {
-            return null;
+            return Box.create(x + 0.375F, y, z + 0.375F, x + 0.625F, y + (collider ? 1.5F : 1.0F), z + 0.625F);
         }
 
         float minX = 0.375F;
