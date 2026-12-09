@@ -32,6 +32,7 @@ public class WallBlockTemplate extends TemplateBlock {
         if (texture != null) {
             ModelTemplateManager.request(identifier, this, NyaLib.NAMESPACE.id("wall"), new ModelTemplateContext().token("{texture}", texture));
         }
+        this.setBoundingBox(0.25F, 0.0F, 0.25F, 0.75F, 1.0F, 0.75F);
     }
 
     public WallBlockTemplate(Identifier identifier, Block baseBlock, Identifier texture) {
@@ -150,7 +151,7 @@ public class WallBlockTemplate extends TemplateBlock {
         BlockState state = world.getBlockState(x, y, z);
 
         if (!(state.getBlock() instanceof WallBlockTemplate)) {
-            return null;
+            return Box.create(x + 0.25F, y, z + 0.25F, x + 0.75F, y + 1.0F, z + 0.75F);
         }
 
         Box box = Box.create(state.get(WEST) != WallType.NONE ? 0 : 0.25F, 0F, state.get(NORTH) != WallType.NONE ? 0F : 0.25F, state.get(EAST) != WallType.NONE ? 1F : 0.75F, 1F, state.get(SOUTH) != WallType.NONE ? 1F : 0.75F);
