@@ -1,6 +1,6 @@
 package net.danygames2014.nyalibtest;
 
-import net.danygames2014.nyalib.block.*;
+import net.danygames2014.nyalib.blocktemplates.block.*;
 import net.danygames2014.nyalib.event.AfterFluidRegistryEvent;
 import net.danygames2014.nyalib.event.FluidRegistryEvent;
 import net.danygames2014.nyalib.event.MultipartComponentRegistryEvent;

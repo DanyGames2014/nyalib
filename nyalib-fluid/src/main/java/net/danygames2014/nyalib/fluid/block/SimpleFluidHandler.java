@@ -24,7 +24,7 @@ public interface SimpleFluidHandler extends FluidHandler {
         }
 
         FluidStack currentStack = fluidStacks[slot];
-        FluidStack extractedStack = new FluidStack(currentStack.fluid, Math.min(amount, currentStack.amount));
+        FluidStack extractedStack = new FluidStack(currentStack.fluid, Math.min(amount, currentStack.amount), currentStack.data);
 
         currentStack.amount -= extractedStack.amount;
 
@@ -106,7 +106,7 @@ public interface SimpleFluidHandler extends FluidHandler {
         int remaining = stack.amount;
 
         if (currentStack == null) {
-            currentStack = new FluidStack(stack.fluid, 0);
+            currentStack = new FluidStack(stack.fluid, 0, stack.data);
         } else {
             if (!currentStack.isFluidEqual(stack)) {
                 return stack;
@@ -121,7 +121,7 @@ public interface SimpleFluidHandler extends FluidHandler {
 
         if (remaining > 0) {
             stack.amount -= remaining;
-            return new FluidStack(stack.fluid, remaining);
+            return new FluidStack(stack.fluid, remaining, stack.data);
         }
 
         return null;

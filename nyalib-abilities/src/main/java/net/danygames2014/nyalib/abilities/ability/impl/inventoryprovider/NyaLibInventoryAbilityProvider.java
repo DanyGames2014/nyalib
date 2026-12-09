@@ -89,6 +89,8 @@ public class NyaLibInventoryAbilityProvider {
         int inventoryHash = Arrays.hashCode(playerInventory.main);
         int armorHash = Arrays.hashCode(playerInventory.armor);
 
+        // TODO: Fire an event to gather modded inventories
+        
         if (inventoryHash != lastInventoryHash || armorHash != lastArmorHash) {
             lastInventoryHash = inventoryHash;
             lastArmorHash = armorHash;
@@ -132,6 +134,8 @@ public class NyaLibInventoryAbilityProvider {
                 }
             }
         }
+        
+        // TODO: Fire an event to gather modded inventories
         
         // Notify all the tracked items
         for (TrackedItemEntry trackedItem : trackedItems) {

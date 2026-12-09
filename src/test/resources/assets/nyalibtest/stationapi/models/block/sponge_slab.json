@@ -1,5 +1,5 @@
 {
-  "parent": "nyalib-base:block/slab",
+  "parent": "nyalib-templates:block/slab",
   "textures": {
     "all": "minecraft:block/sponge"
   }
