@@ -63,7 +63,7 @@ public class PaneBlockTemplate extends TemplateBlock {
         BlockState state = world.getBlockState(x, y, z);
 
         if (!(state.getBlock() instanceof PaneBlockTemplate)) {
-            return null;
+            return Box.create(x + 0.4375F, y, z + 0.4375F, x + 0.5625F, y + 1.0F, z + 0.5625F);
         }
 
         float minX = 0.4375F;

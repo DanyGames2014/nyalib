@@ -8,7 +8,9 @@ import net.minecraft.block.FenceBlock;
 import net.minecraft.block.RedstoneTorchBlock;
 import net.minecraft.block.TorchBlock;
 import net.minecraft.block.material.Material;
+import net.minecraft.util.hit.HitResult;
 import net.minecraft.util.math.Box;
+import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.World;
 import net.modificationstation.stationapi.api.block.BlockState;
 import net.modificationstation.stationapi.api.item.ItemPlacementContext;
@@ -151,10 +153,17 @@ public class WallBlockTemplate extends TemplateBlock {
         BlockState state = world.getBlockState(x, y, z);
 
         if (!(state.getBlock() instanceof WallBlockTemplate)) {
-            return Box.create(x + 0.25F, y, z + 0.25F, x + 0.75F, y + 1.0F, z + 0.75F);
+            return Box.create(x + 0.25F, y, z + 0.25F, x + 0.75F, y + (collider ? 1.5F : 1.0F), z + 0.75F);
         }
 
-        Box box = Box.create(state.get(WEST) != WallType.NONE ? 0 : 0.25F, 0F, state.get(NORTH) != WallType.NONE ? 0F : 0.25F, state.get(EAST) != WallType.NONE ? 1F : 0.75F, 1F, state.get(SOUTH) != WallType.NONE ? 1F : 0.75F);
+        Box box = Box.create(
+                state.get(WEST) != WallType.NONE ? 0.0F : 0.25F, 
+                0.0F, 
+                state.get(NORTH) != WallType.NONE ? 0.0F : 0.25F, 
+                state.get(EAST) != WallType.NONE ? 1.0F : 0.75F, 
+                1.0F, 
+                state.get(SOUTH) != WallType.NONE ? 1.0F : 0.75F
+        );
 
         box.minX += x;
         box.minY += y;
@@ -178,6 +187,25 @@ public class WallBlockTemplate extends TemplateBlock {
     @Override
     public Box getBoundingBox(World world, int x, int y, int z) {
         return generateBox(world, x, y, z, false);
+    }
+
+    @Override
+    public HitResult raycast(World world, int x, int y, int z, Vec3d startPos, Vec3d endPos) {
+        Box box = getBoundingBox(world, x, y, z);
+
+        this.updateBoundingBox(world, x, y, z);
+
+        HitResult hitResult = box.raycast(startPos, endPos);
+
+        if (hitResult == null) {
+            return null;
+        }
+
+        if (hitResult.blockX == 0 && hitResult.blockY == 0 && hitResult.blockZ == 0) {
+            return new HitResult(x,y,z,hitResult.side, hitResult.pos);
+        }
+
+        return hitResult;
     }
 
     // Rendering
