@@ -14,6 +14,48 @@ base {
     archivesName = project.archives_base_name
 }
 
+loom {
+    runs.configureEach {
+        jvmArguments.add("-Xmx1G")
+        preferGradleTask = false
+    }
+}
+
+// These dependencies do not need to be implemented on every subproject
+dependencies {
+    modRuntimeOnly("maven.modrinth:retrocommands:${project.retrocommands_version}-b1.7.3") {
+        transitive = false
+    }
+    
+    modRuntimeOnly("net.danygames2014:spawneggs:${project.spawneggs_version}") {
+        transitive = false
+    }
+
+    modRuntimeOnly("maven.modrinth:bh-creative:${project.bhcreative_version}-b1.7.3") {
+        transitive = false
+    }
+    
+    modRuntimeOnly("net.danygames2014:UniWrench:${project.uniwrench_version}") {
+        transitive = false
+    }
+
+    modRuntimeOnly("net.danygames2014:DebugUtilities:${project.debugutilities_version}") {
+        transitive = false
+    }
+
+    modRuntimeOnly("maven.modrinth:retroauth:${project.retroauth_version}-b1.7.3") {
+        transitive = false
+    }
+
+    modRuntimeOnly("maven.modrinth:unitweaks:${project.unitweaks_version}-b1.7.3") {
+        transitive = false
+    }
+
+    modRuntimeOnly("maven.modrinth:fast-stapi-intro:2.0.0-b1.7.3") {
+        transitive = false
+    }
+}
+
 allprojects {
     apply plugin: "maven-publish"
     apply plugin: "fabric-loom"
@@ -37,13 +79,6 @@ allprojects {
         disablePomOverride.set(true)
     }
     
-    loom {
-        runs.configureEach {
-            jvmArguments.add("-Xmx1G")
-            preferGradleTask = false
-        }
-    }
-
     repositories {
         // NyaRepo
         maven {
@@ -104,12 +139,6 @@ allprojects {
         }
     }
 
-    configurations {
-        transitiveImplementation
-        //noinspection GroovyAssignabilityCheck
-        implementation.extendsFrom configurations.transitiveImplementation
-    }
-
     dependencies {
         minecraft("com.mojang:minecraft:${project.minecraft_version}")
         mappings("net.glasslauncher:biny:${project.yarn_mappings}:v2")
@@ -141,39 +170,7 @@ allprojects {
             transitive = false
         }
 
-        modImplementation("maven.modrinth:retrocommands:${project.retrocommands_version}-b1.7.3") {
-            transitive = false
-        }
-
-        modImplementation("net.danygames2014:spawneggs:${project.spawneggs_version}") {
-            transitive = false
-        }
-
-        modImplementation("maven.modrinth:bh-creative:${project.bhcreative_version}-b1.7.3") {
-            transitive = false
-        }
-        
         modImplementation("net.danygames2014:WhatsThis:${project.whatsthis_version}") {
-            transitive = false
-        }
-
-        modRuntimeOnly("net.danygames2014:UniWrench:${project.uniwrench_version}") {
-            transitive = false
-        }
-        
-        modRuntimeOnly("net.danygames2014:DebugUtilities:${project.debugutilities_version}") {
-            transitive = false
-        }
-
-        modRuntimeOnly("maven.modrinth:retroauth:${project.retroauth_version}-b1.7.3") {
-            transitive = false
-        }
-
-        modRuntimeOnly("maven.modrinth:unitweaks:${project.unitweaks_version}-b1.7.3") {
-            transitive = false
-        }
-
-        modRuntimeOnly("maven.modrinth:fast-stapi-intro:2.0.0-b1.7.3") {
             transitive = false
         }
     }
@@ -193,8 +190,9 @@ allprojects {
     }
 
     tasks.withType(JavaCompile).configureEach {
-        it.options.release = 17
-        it.options.encoding = "UTF-8"
+        options.release = 17
+        options.encoding = "UTF-8"
+        options.incremental = true
     }
     
     // Disables the generation of the .module file
@@ -206,10 +204,15 @@ allprojects {
     tasks.withType(Test).configureEach {
         failOnNoDiscoveredTests = false
     }
+
+    tasks.register('testJar', Jar) {
+        from sourceSets.test.output
+        archiveClassifier.set('test')
+    }
     
     tasks.named("jar", Jar) {
         from("LICENSE") {
-            rename { "${it}_${project.properties['archivesBaseName']}" }
+            rename { "${it}_${base.archivesName.get()}" }
         }
     }
 
@@ -272,19 +275,10 @@ subprojects {
         }
     }
 
-    tasks.register('testJar', Jar) {
-        from sourceSets.test.output
-        archiveClassifier.convention('test')
-        archiveClassifier.set('test')
-    }
-
     artifacts {
-        //noinspection ConfigurationAvoidance
-        add("out", tasks.getByName("remapJar"))
-        //noinspection ConfigurationAvoidance
-        add("dev", tasks.getByName("jar"))
-        //noinspection ConfigurationAvoidance
-        add("test", tasks.getByName("testJar"))
+        add("out", tasks.named("remapJar"))
+        add("dev", tasks.named("jar"))
+        add("test", tasks.named("testJar"))
     }
 
     rootProject.dependencies {
@@ -297,9 +291,9 @@ subprojects {
         publications {
             mavenJava {
                 pom.withXml { XmlProvider xml ->
-                    println("Wiping the POM file dependencies for submodule " + this.rootProject)
+                    println("Wiping the POM file dependencies for submodule " + project.name)
                     Node dependenciesNode = net.fabricmc.loom.util.GroovyXmlUtil.getOrCreateNode(xml.asNode(), "dependencies")
-                    if (dependenciesNode) {
+                    if (dependenciesNode != null) {
                         xml.asNode().remove(dependenciesNode)
                     }
                 }
@@ -311,8 +305,6 @@ subprojects {
 publishing {
     publications {
         mavenJava {
-            artifactId = project.properties['archives_base_name']
-
             pom.withXml { XmlProvider xml ->
                 println("Wiping the POM file dependencies")
                 Node dependenciesNode = net.fabricmc.loom.util.GroovyXmlUtil.getOrCreateNode(xml.asNode(), "dependencies")
@@ -329,12 +321,6 @@ publishing {
             }
         }
     }
-}
-
-tasks.register('testJar', Jar) {
-    from sourceSets.test.output
-    archiveClassifier.convention('test')
-    archiveClassifier.set('test')
 }
 
 // Modrinth Publishing
