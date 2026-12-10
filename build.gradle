@@ -20,9 +20,16 @@ allprojects {
     apply plugin: "babric-loom-extension"
 
     java {
+        // Makes sure that Gradle is using Java 25 as that is required by Fabric Loom
         toolchain {
-            languageVersion = JavaLanguageVersion.of(17)
+            languageVersion = JavaLanguageVersion.of(25)
         }
+
+        // Sets the language level in IntelliJ to Java 17
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+
+        // Produces a sources jar alongside the build jar
         withSourcesJar()
     }
 
@@ -31,8 +38,9 @@ allprojects {
     }
     
     loom {
-        mixin {
-            useLegacyMixinAp = false
+        runs.configureEach {
+            jvmArguments.add("-Xmx1G")
+            preferGradleTask = false
         }
     }
 
@@ -109,8 +117,8 @@ allprojects {
 
         // Gradle 8 used to bundle this, Gradle 9 no longer does
         implementation("org.codehaus.groovy:groovy-xml:3.0.21")
-        implementation("org.slf4j:slf4j-api:1.8.0-beta4")
-        implementation("org.apache.logging.log4j:log4j-slf4j18-impl:2.17.2")
+        implementation("org.slf4j:slf4j-api:2.0.20")
+        implementation("org.apache.logging.log4j:log4j-slf4j2-impl:2.26.1")
         implementation("me.carleslc:Simple-Yaml:1.8.4")
 
         modImplementation ("net.modificationstation:StationAPI:${project.stapi_version}") {
@@ -414,7 +422,7 @@ static def fetchLatestVersion(String artifactUrl) {
     String latestVersion
 
     try {
-        String artifactMeta = new URL(artifactUrl + "/maven-metadata.xml").text
+        String artifactMeta = URI.create(artifactUrl + "/maven-metadata.xml").toURL().text
         latestVersion = artifactMeta.split("<latest>")[1].split("</latest>")[0]
     } catch (Exception e) {
         println("Error while updating dependency " + artifactUrl)
